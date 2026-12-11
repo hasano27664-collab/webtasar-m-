@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Usta Eller Berber & Erkek Kuaförü - Online Randevu Sistemi
 
 Bu proje, **Web Tasarımı Dersi** için hazırlanmış; berber ve erkek kuaförleri için modern, şık ve işlevsel bir **Online Randevu Alma Web Arayüzü** projesidir.
@@ -58,10 +59,38 @@ Proje saf **HTML5, CSS3 ve Vanilla JavaScript** (temel ve yalın kodlar) kullan�
 8. **%100 Duyarlı (Responsive) Tasarım:**
    * Masaüstü, tablet ve akıllı telefonlarda kusursuz görünüm.
    * Mobil için akıcı hamburger menü.
+=======
+# webtasar-m-
+# 💈 Berber Randevu Alma Sistemi
+
+Bu proje, kullanıcıların internet üzerinden kolayca ve hızlıca berber randevusu almasını sağlayan web tabanlı bir otomasyon sistemidir. Web Tasarımı dersi kapsamında geliştirilmektedir.
+
+---
+
+## 🎯 Projenin Amacı
+Müşterilerin telefonla arama zorunluluğunu ortadan kaldırarak; istedikleri hizmeti, berber koltuğunu/personelini, tarihi ve uygun saati seçip saniyeler içinde randevu oluşturmalarını sağlamaktır.
+
+---
+
+## ✨ Öne Çıkan Özellikler
+- **Hizmet Seçimi:** Saç kesimi, sakal tıraşı, cilt bakımı, çocuk kesimi vb. fiyat ve süre bilgisiyle listeleme.
+- **Dinamik Saat & Tarih Seçimi:** Dolu olan saatleri gizleyen / boş olan saatleri gösteren randevu takvimi.
+- **Kişisel Bilgi & Onay:** Müşteri adı, telefon numarası ile randevu özeti alma.
+- **Kullanıcı Dostu Arayüz:** Modern, karanlık tema (Dark Mode) destekli duyarlı (Responsive) tasarım.
+
+---
+
+## 🛠 Kullanılan Teknolojiler
+- **HTML5:** Sayfa iskeleti ve semantik etiket yapısı
+- **CSS3:** Flexbox, CSS Grid ve koyu tema tasarım mimarisi
+- **JavaScript (ES6+):** Randevu seçimi, saat filtreleme ve dinamik form mantığı
+- **Git & GitHub:** Sürüm kontrolü ve proje yönetimi
+>>>>>>> d3ec3416497561508fad4d4ea3b8179ab5bc2c64
 
 ---
 
 ## 📁 Proje Dosya Yapısı
+<<<<<<< HEAD
 
 ```
 web tasarimm/
@@ -123,3 +152,10 @@ Projeyi bilgisayarınızda çalıştırmak için:
 
 ## 👨‍🎓 Geliştirici Notu
 Bu proje web tasarımı dersi standartlarına uygun, temiz kodlama prensipleriyle (Clean Code) hazırlanmış olup, kod blokları Türkçe açıklamalar ve yorum satırları ile detaylandırılmıştır.
+=======
+```text
+.
+├── index.html       # Ana sayfa ve randevu prototipi
+├── ai_log.md        # AI destekli geliştirme günlüğü
+└── README.md        # Proje tanıtım ve dokümantasyon dosyası
+>>>>>>> d3ec3416497561508fad4d4ea3b8179ab5bc2c64
