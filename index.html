@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Usta Eller Berber & Erkek Kuaförü - Kolay ve Hızlı Online Randevu Sistemi. Saç kesimi, sakal tıraşı ve özel bakım hizmetleri.">
+  <meta name="keywords" content="berber, kuaför, randevu, saç kesimi, sakal tıraşı, erkek kuaförü, online randevu">
+  <meta name="author" content="Web Tasarımı Dersi Projesi">
+  <title>Usta Eller Berber | Online Randevu Sistemi</title>
+
+  <!-- Google Fonts (Modern ve Okunaklı Yazı Tipleri) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Ana Stil Dosyası -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==============================================
+       1. ÜST BİLGİ VE ÇİZGİ BÖLÜMÜ (TOPBAR & BARBER STRIPE)
+       ============================================== -->
+  <div class="barber-pole-stripe" aria-hidden="true"></div>
+
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="top-info">
+        <span class="info-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          Çalışma Saatleri: <strong>Pazartesi - Cumartesi: 09:00 - 20:30</strong> (Pazar Kapalı)
+        </span>
+        <span class="info-item hide-mobile">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Atatürk Cad. No: 42/A, Kadıköy / İstanbul
+        </span>
+      </div>
+
+      <div class="top-actions">
+        <a href="tel:+902165550123" class="phone-link">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          (0216) 555 01 23
+        </a>
+        <button id="openMyAppointmentsBtn" class="btn-text-badge" title="Kayıtlı randevularınızı görüntüleyin">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Randevularım <span id="appointmentCountBadge" class="badge">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================================
+       2. ANA NAVİGASYON (NAVBAR)
+       ============================================== -->
+  <header class="main-header" id="navbar">
+    <div class="container nav-container">
+      
+      <!-- Marka / Logo -->
+      <a href="#hero" class="brand-logo">
+        <div class="logo-symbol">
+          <span class="pole-cylinder"></span>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">USTA ELLER</span>
+          <span class="logo-sub">BERBER SALONU • 1998</span>
+        </div>
+      </a>
+
+      <!-- Menü Linkleri -->
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#hero" class="nav-link active">Ana Sayfa</a></li>
+          <li class="nav-item"><a href="#hizmetler" class="nav-link">Hizmetlerimiz</a></li>
+          <li class="nav-item"><a href="#neden-biz" class="nav-link">Neden Biz?</a></li>
+          <li class="nav-item"><a href="#berberler" class="nav-link">Berberlerimiz</a></li>
+          <li class="nav-item"><a href="#fiyatlar" class="nav-link">Fiyat Listesi</a></li>
+          <li class="nav-item"><a href="#iletisim" class="nav-link">İletişim</a></li>
+        </ul>
+        <div class="mobile-cta">
+          <a href="#randevu-al" class="btn btn-red btn-block">Hemen Randevu Al</a>
+        </div>
+      </nav>
+
+      <!-- Sağ Aksiyon Butonu -->
+      <div class="nav-actions">
+        <a href="#randevu-al" class="btn btn-primary hide-mobile">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          Randevu Al
+        </a>
+
+        <!-- Mobil Menü Aç/Kapat Butonu -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menüyü Aç/Kapat">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Mavi-Beyaz Dekoratif Ayırıcı Çizgi -->
+  <div class="stripe-separator" aria-hidden="true"></div>
+
+  <main>
+    <!-- ==============================================
+         2.5. ÜST HIZLI ARAMA, FİLTRELEME, SIRALAMA VE STİL ASİSTANI
+         ============================================== -->
+    <section class="quick-finder-section" id="hizli-arama" aria-label="Hızlı hizmet arama ve filtreleme">
+      <div class="container">
+        <div class="quick-finder-card">
+          <div class="quick-finder-header">
+            <div class="quick-finder-title-wrap">
+              <span class="quick-finder-badge">Hızlı Keşfet</span>
+              <h2 class="quick-finder-heading">Hizmet &amp; Berber Ara, Filtrele veya Sırala</h2>
+            </div>
+            <div class="quick-finder-actions">
+              <button type="button" class="btn btn-outline-blue btn-sm" id="toggleStyleWizardBtn" aria-expanded="false">
+                &#10024; Stil &amp; Bakım Önerici
+              </button>
+              <button type="button" class="btn btn-red btn-sm" id="jumpToReviewBtn">
+                &#9733; Puan Ver &amp; Yorum Yap
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-top-row">
+            <div class="search-input-group">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="topQuickSearchInput"
+                class="search-input"
+                placeholder="Ne aramıştınız? (örn: saç kesimi, ustura sakal, cilt bakımı, çocuk, damat...)"
+                aria-label="Hızlı hizmet ara"
+              >
+              <button type="button" id="clearTopSearchBtn" class="search-clear-btn" aria-label="Üst aramayı temizle" hidden>&times;</button>
+            </div>
+
+            <div class="sort-control-group">
+              <label for="topSortSelect" class="sort-label">Sırala:</label>
+              <select id="topSortSelect" class="sort-select" aria-label="Hizmetleri sırala">
+                <option value="default">Önerilen Sıra</option>
+                <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+                <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+                <option value="duration-asc">Süre: En Kısa Önce</option>
+                <option value="name-asc">İsme Göre (A-Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toolbar-bottom-row">
+            <div class="filter-chips" id="topFilterChips" role="group" aria-label="Hızlı kategori filtreleri">
+              <button type="button" class="filter-chip active" data-filter="all">Tümü</button>
+              <button type="button" class="filter-chip" data-filter="sac">Saç Bakımı</button>
+              <button type="button" class="filter-chip" data-filter="sakal">Sakal &amp; Ustura</button>
+              <button type="button" class="filter-chip" data-filter="cilt-vip">Cilt &amp; VIP</button>
+              <button type="button" class="filter-chip" data-filter="cocuk">Çocuk</button>
+              <button type="button" class="filter-chip filter-chip-fav" data-filter="favorites">
+                &#10084; Favorilerim (<span id="topFavCountBadge">0</span>)
+              </button>
+            </div>
+
+            <div class="results-meta">
+              <span id="topResultsMeta">6 hizmet listeleniyor</span>
+            </div>
+          </div>
+
+          <!-- Üstten Canlı Arama / Filtre Sonuçları -->
+          <div class="quick-results-drawer" id="topQuickResults" hidden>
+            <div class="quick-results-grid" id="topQuickResultsGrid"></div>
+          </div>
+
+          <!-- İnteraktif Stil & Bakım Önerici (Yeni Kullanıcı Etkileşimi) -->
+          <div class="style-wizard-panel" id="styleWizardPanel" hidden>
+            <div class="style-wizard-top">
+              <div>
+                <h3>Size En Uygun Hizmet &amp; Berber Önerisi</h3>
+                <p>İhtiyacınızı seçin, anında size özel paket ve usta önerelim.</p>
+              </div>
+              <button type="button" class="review-form-close" id="closeStyleWizardBtn" aria-label="Stil önericiyi kapat">&times;</button>
+            </div>
+
+            <div class="wizard-options" id="wizardOptions">
+              <button type="button" class="wizard-option-btn" data-need="classic">Klasik &amp; Şık Saç Kesimi</button>
+              <button type="button" class="wizard-option-btn" data-need="fade">Modern Fade &amp; Yeni Trend</button>
+              <button type="button" class="wizard-option-btn" data-need="beard">Ustura Sakal &amp; Sıcak Havlu</button>
+              <button type="button" class="wizard-option-btn" data-need="combo">Saç + Sakal Komple Bakım</button>
+              <button type="button" class="wizard-option-btn" data-need="skin">Cilt &amp; Gözenek Bakımı</button>
+              <button type="button" class="wizard-option-btn" data-need="kids">Çocuk Saç Kesimi</button>
+              <button type="button" class="wizard-option-btn" data-need="vip">Düğün / Özel Gün VIP</button>
+            </div>
+
+            <div class="wizard-result-box" id="wizardResultBox" hidden>
+              <div class="wizard-result-info">
+                <span class="wizard-result-tag">Önerilen Paket</span>
+                <h4 id="wizardRecTitle">-</h4>
+                <p id="wizardRecDesc">-</p>
+                <div class="wizard-rec-meta">
+                  <span id="wizardRecBarber">Usta: -</span>
+                  <span id="wizardRecPrice">Ücret: -</span>
+                  <span id="wizardRecDuration">Süre: -</span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-red" id="applyWizardRecommendationBtn">
+                Bu Öneriyle Randevu Al &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         3. HERO / KARŞILAMA BÖLÜMÜ
+         ============================================== -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-container">
+        
+        <div class="hero-content">
+          <div class="badge-pill">
+            <span class="badge-dot"></span>
+            Geleneksel Ustalık &bull; Modern Çizgiler
+          </div>
+          
+          <h1 class="hero-title">
+            Tarzınızı Uzman Ellere Emanet Edin, <span class="highlight-blue">Sıra Beklemeden</span> Tıraş Olun!
+          </h1>
+          
+          <p class="hero-description">
+            Usta Eller Erkek Kuaförü olarak 25 yılı aşkın tecrübemizle klasik ustura tıraşından en yeni saç trendlerine kadar en üst kalitede hizmet veriyoruz. Randevunuzu saniyeler içinde online alın, salonumuzda vakit kaybetmeyin.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#randevu-al" class="btn btn-primary btn-lg">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Online Randevu Oluştur
+            </a>
+            <a href="#hizmetler" class="btn btn-outline-blue btn-lg">
+              Hizmetleri & Fiyatları Gör
+            </a>
+          </div>
+
+          <!-- Mini İstatistikler -->
+          <div class="hero-stats">
+            <div class="stat-card">
+              <span class="stat-number">25+</span>
+              <span class="stat-label">Yıllık Ustalık</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">18K+</span>
+              <span class="stat-label">Mutlu Müşteri</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-number">4.9/5</span>
+              <span class="stat-label">Google Puanı</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sağ Taraf: İnteraktif Berber Kartı & Berber Direği -->
+        <div class="hero-visual">
+          <div class="barber-showcase-card">
+            
+            <div class="showcase-top">
+              <div class="status-indicator">
+                <span class="pulse-dot"></span>
+                <span>Şu An Açığız &bull; Randevular Açık</span>
+              </div>
+              <span class="badge-red">Bugüne Özel</span>
+            </div>
+
+            <!-- Berber Direği Animasyonu (CSS ile çalışan Klasik Barber Pole) -->
+            <div class="pole-display">
+              <div class="classic-barber-pole">
+                <div class="pole-cap pole-cap-top"></div>
+                <div class="pole-body">
+                  <div class="pole-stripes"></div>
+                </div>
+                <div class="pole-cap pole-cap-bottom"></div>
+              </div>
+            </div>
+
+            <div class="showcase-body">
+              <h3 class="showcase-title">Bugün İçin Hızlı Randevu</h3>
+              <p class="showcase-subtitle">Usta berberlerimizden anında yerinizi ayırtın.</p>
+              
+              <div class="quick-slots-preview">
+                <span class="slot-chip">10:30 Müsait</span>
+                <span class="slot-chip">14:00 Müsait</span>
+                <span class="slot-chip">16:30 Müsait</span>
+                <span class="slot-chip">18:00 Müsait</span>
+              </div>
+
+              <a href="#randevu-al" class="btn btn-red btn-block">
+                Hemen Saat Seç ve Ayırt &rarr;
+              </a>
+            </div>
+
+            <div class="showcase-footer">
+              <div class="hygiene-badge">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                %100 UV Sterilizasyon & Tek Kullanımlık Havlular
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mavi & Beyaz Çizgili İnce Geçiş Bandı -->
+    <div class="striped-divider"></div>
+
+    <!-- ==============================================
+         4. HİZMETLERİMİZ BÖLÜMÜ
+         ============================================== -->
+    <section class="section bg-light" id="hizmetler">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <span class="section-tag">Ayrıcalıklı Bakım</span>
+          <h2 class="section-title">Hizmetlerimiz ve Bakım Paketleri</h2>
+          <div class="title-bar">
+            <span class="blue-line"></span>
+            <span class="red-dot"></span>
+            <span class="blue-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Her saç ve sakal tipi için özel teknikler, birinci sınıf kozmetik ürünler ve titiz ustalık bir arada.
+          </p>
+        </div>
+
+        <!-- Hizmet Arama, Filtreleme ve Sıralama Araç Çubuğu -->
+        <div class="services-toolbar" aria-label="Hizmet arama ve filtreleme araçları">
+          <div class="toolbar-top-row">
+            <div class="search-input-group">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="serviceSearchInput"
+                class="search-input"
+                placeholder="Hizmet ara... (örn: sakal, maske, çocuk, VIP)"
+                aria-label="Hizmetlerde ara"
+              >
+              <button type="button" id="clearServiceSearch" class="search-clear-btn" aria-label="Aramayı temizle" hidden>&times;</button>
+            </div>
+
+            <div class="sort-control-group">
+              <label for="serviceSortSelect" class="sort-label">Sırala:</label>
+              <select id="serviceSortSelect" class="sort-select" aria-label="Hizmetleri sırala">
+                <option value="default">Önerilen Sıra</option>
+                <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+                <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+                <option value="duration-asc">Süre: En Kısa Önce</option>
+                <option value="name-asc">İsme Göre (A-Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="toolbar-bottom-row">
+            <div class="filter-chips" id="serviceFilterChips" role="group" aria-label="Hizmet kategorileri">
+              <button type="button" class="filter-chip active" data-filter="all">Tümü</button>
+              <button type="button" class="filter-chip" data-filter="sac">Saç Bakımı</button>
+              <button type="button" class="filter-chip" data-filter="sakal">Sakal &amp; Ustura</button>
+              <button type="button" class="filter-chip" data-filter="cilt-vip">Cilt &amp; VIP</button>
+              <button type="button" class="filter-chip" data-filter="cocuk">Çocuk</button>
+              <button type="button" class="filter-chip filter-chip-fav" data-filter="favorites">
+                &#10084; Favorilerim (<span id="favCountBadge">0</span>)
+              </button>
+            </div>
+
+            <div class="results-meta">
+              <span id="servicesResultInfo">6 hizmetten 6 tanesi gösteriliyor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          
+          <!-- Hizmet 1 -->
+          <article class="service-card" data-service-id="1" data-service-name="Klasik Saç Kesimi" data-service-price="300" data-service-duration="40" data-category="sac" data-order="1">
+            <button type="button" class="service-fav-btn" data-service-id="1" aria-label="Klasik Saç Kesimi & Yıkama hizmetini favorilere ekle" aria-pressed="false" title="Favorilere Ekle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+            <div class="service-header">
+              <div class="service-icon-box blue-theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                  <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                  <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="service-price">
+                <span class="price-amount">300 ₺</span>
+                <span class="price-duration">40 Dakika</span>
+              </div>
+            </div>
+            <h3 class="service-title">Klasik Saç Kesimi & Yıkama</h3>
+            <p class="service-desc">
+              Yüz hatlarınıza en uygun saç kesimi, arındırıcı şampuanla saç yıkama, fön ve profesyonel şekillendirme.
+            </p>
+            <ul class="service-features">
+              <li>✓ Danışmanlık ve Model Seçimi</li>
+              <li>✓ Yıkama ve Rahatlatıcı Masaj</li>
+              <li>✓ Mat / Parlak Wax ile Şekillendirme</li>
+            </ul>
+            <button class="btn btn-outline-blue btn-block select-service-btn" data-service-id="1">
+              Bu Hizmeti Seç & Randevu Al
+            </button>
+          </article>
+
+          <!-- Hizmet 2 -->
+          <article class="service-card featured" data-service-id="2" data-service-name="Geleneksel Ustura Sakal Tıraşı" data-service-price="200" data-service-duration="30" data-category="sakal" data-order="2">
+            <button type="button" class="service-fav-btn" data-service-id="2" aria-label="Geleneksel Ustura Sakal Tıraşı hizmetini favorilere ekle" aria-pressed="false" title="Favorilere Ekle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+            <div class="card-ribbon">Popüler</div>
+            <div class="service-header">
+              <div class="service-icon-box red-theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M7 11v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-8"></path>
+                  <path d="M4 7h16"></path>
+                  <path d="M10 4h4"></path>
+                </svg>
+              </div>
+              <div class="service-price">
+                <span class="price-amount">200 ₺</span>
+                <span class="price-duration">30 Dakika</span>
+              </div>
+            </div>
+            <h3 class="service-title">Geleneksel Ustura Sakal Tıraşı</h3>
+            <p class="service-desc">
+              Geleneksel sıcak havlu kompresi, ustura ile milimetrik sakal hatları çizimi ve besleyici sakal yağı masajı.
+            </p>
+            <ul class="service-features">
+              <li>✓ Sıcak Buharlı Havlu Kompresi</li>
+              <li>✓ Çelik Ustura ile Pürüzsüz Tıraş</li>
+              <li>✓ Sakal Serumu ve Kolonya İkramı</li>
+            </ul>
+            <button class="btn btn-red btn-block select-service-btn" data-service-id="2">
+              Bu Hizmeti Seç & Randevu Al
+            </button>
+          </article>
+
+          <!-- Hizmet 3 -->
+          <article class="service-card" data-service-id="3" data-service-name="Saç & Sakal Kombo Paket" data-service-price="450" data-service-duration="60" data-category="sac sakal" data-order="3">
+            <button type="button" class="service-fav-btn" data-service-id="3" aria-label="Saç & Sakal Kombo Bakım hizmetini favorilere ekle" aria-pressed="false" title="Favorilere Ekle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+            <div class="service-header">
+              <div class="service-icon-box blue-theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+              <div class="service-price">
+                <span class="price-amount">450 ₺</span>
+                <span class="price-duration">60 Dakika</span>
+              </div>
+            </div>
+            <h3 class="service-title">Saç & Sakal Kombo Bakım</h3>
+            <p class="service-desc">
+              Komple kişisel bakım: Saç kesimi, sakal şekillendirme, çift yıkama, burun/kulak ağdası ve ferahlatıcı tonik.
+            </p>
+            <ul class="service-features">
+              <li>✓ Özel Tasarım Saç Kesimi</li>
+              <li>✓ Sakal Hatlandırma & Sıcak Havlu</li>
+              <li>✓ Kulak & Yanak İstenmeyen Tüy Temizliği</li>
+            </ul>
+            <button class="btn btn-outline-blue btn-block select-service-btn" data-service-id="3">
+              Bu Hizmeti Seç & Randevu Al
+            </button>
+          </article>
+
+          <!-- Hizmet 4 -->
+          <article class="service-card" data-service-id="4" data-service-name="Cilt Bakımı & Kil Maskesi" data-service-price="250" data-service-duration="35" data-category="cilt-vip" data-order="4">
+            <button type="button" class="service-fav-btn" data-service-id="4" aria-label="Cilt Bakımı & Siyah Nokta Maskesi hizmetini favorilere ekle" aria-pressed="false" title="Favorilere Ekle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+            <div class="service-header">
+              <div class="service-icon-box blue-theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </div>
+              <div class="service-price">
+                <span class="price-amount">250 ₺</span>
+                <span class="price-duration">35 Dakika</span>
+              </div>
+            </div>
+            <h3 class="service-title">Cilt Bakımı & Siyah Nokta Maskesi</h3>
+            <p class="service-desc">
+              Ozon buharı ile gözenek açma, siyah nokta ve toksin arındırıcı soyulabilir maske, nemlendirici mineral krem.
+            </p>
+            <ul class="service-features">
+              <li>✓ Ozonlu Buhar Tedavisi</li>
+              <li>✓ Derin Gözenek Temizliği</li>
+              <li>✓ Canlandırıcı Yüz Masajı</li>
+            </ul>
+            <button class="btn btn-outline-blue btn-block select-service-btn" data-service-id="4">
+              Bu Hizmeti Seç & Randevu Al
+            </button>
+          </article>
+
+          <!-- Hizmet 5 -->
+          <article class="service-card" data-service-id="5" data-service-name="Çocuk Saç Kesimi (1-12 Yaş)" data-service-price="220" data-service-duration="30" data-category="cocuk sac" data-order="5">
+            <button type="button" class="service-fav-btn" data-service-id="5" aria-label="Çocuk Saç Kesimi hizmetini favorilere ekle" aria-pressed="false" title="Favorilere Ekle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+            <div class="service-header">
+              <div class="service-icon-box blue-theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"></path>
+                  <path d="M20.5 10H19V8.5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5V10h-3V8.5c0-.83-.67-1.5-1.5-1.5S10 7.67 10 8.5V10H8.5c-.83 0-1.5.67-1.5 1.5v6c0 .83.67 1.5 1.5 1.5H19c.83 0 1.5-.67 1.5-1.5v-6c0-.83-.67-1.5-1.5-1.5z"></path>
+                </svg>
+              </div>
+              <div class="service-price">
+                <span class="price-amount">220 ₺</span>
+                <span class="price-duration">30 Dakika</span>
+              </div>
+            </div>
+            <h3 class="service-title">Çocuk Saç Kesimi (1-12 Yaş)</h3>
+            <p class="service-desc">
+              Minik beyler için sabırlı, eğlenceli ve güvenli kesim ortamı. Çizgi film eşliğinde keyifli tıraş deneyimi.
+            </p>
+            <ul class="service-features">
+              <li>✓ Çocuk Koltuğu & Çizgi Film</li>
+              <li>✓ Özel Hassas Makas Kesimi</li>
+              <li>✓ Tıraş Sonrası Küçük Sürprizler</li>
+            </ul>
+            <button class="btn btn-outline-blue btn-block select-service-btn" data-service-id="5">
+              Bu Hizmeti Seç & Randevu Al
+            </button>
+          </article>
+
+          <!-- Hizmet 6 -->
+          <article class="service-card" data-service-id="6" data-service-name="VIP Damat & Özel Gün Paketi" data-service-price="850" data-service-duration="90" data-category="cilt-vip sac sakal" data-order="6">
+            <button type="button" class="service-fav-btn" data-service-id="6" aria-label="VIP Damat & Özel Gün Paketi hizmetini favorilere ekle" aria-pressed="false" title="Favorilere Ekle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+            <div class="service-header">
+              <div class="service-icon-box red-theme">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <div class="service-price">
+                <span class="price-amount">850 ₺</span>
+                <span class="price-duration">90 Dakika</span>
+              </div>
+            </div>
+            <h3 class="service-title">VIP Damat & Özel Gün Paketi</h3>
+            <p class="service-desc">
+              Hayatınızın en özel gününde kusursuz görünüm: Saç kesimi, ustura sakal, cilt bakımı, saç maskesi ve manikür.
+            </p>
+            <ul class="service-features">
+              <li>✓ Saç Kesim & Özel Şekillendirme</li>
+              <li>✓ Lüks Cilt Bakımı & Yüz Maskesi</li>
+              <li>✓ Tırnak Bakımı & Enfes İkramlar</li>
+            </ul>
+            <button class="btn btn-outline-blue btn-block select-service-btn" data-service-id="6">
+              Bu Hizmeti Seç & Randevu Al
+            </button>
+          </article>
+
+        </div>
+
+        <!-- Arama / Filtre Boş Sonuç Durumu -->
+        <div class="services-empty-state" id="servicesEmptyState" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <h3>Aradığınız Kriterlere Uygun Hizmet Bulunamadı</h3>
+          <p>Farklı bir anahtar kelime deneyebilir veya tüm filtreleri sıfırlayabilirsiniz.</p>
+          <button type="button" class="btn btn-primary" id="resetServiceFiltersBtn">Tüm Hizmetleri Göster</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==============================================
+         5. NEDEN BİZ? (ÖZELLİKLER BÖLÜMÜ)
+         ============================================== -->
+    <section class="section bg-white" id="neden-biz">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <span class="section-tag">Farkımız</span>
+          <h2 class="section-title">Neden Usta Eller'i Tercih Etmelisiniz?</h2>
+          <div class="title-bar">
+            <span class="blue-line"></span>
+            <span class="red-dot"></span>
+            <span class="blue-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Gelişigüzel değil, titiz ve hijyenik bir berber deneyimi için en ince ayrıntıyı düşündük.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          
+          <div class="feature-card">
+            <div class="feature-icon red-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3 class="feature-title">Sıfır Bekleme Süresi</h3>
+            <p class="feature-desc">
+              Online randevunuz tam saatinde başlar. Kapıda veya salonda dakikalarca bekleme derdine son veriyoruz.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon blue-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">%100 Sterilizasyon</h3>
+            <p class="feature-desc">
+              Her müşterimiz için otoklav ve UV sterilizasyondan geçmiş aletler ve tek kullanımlık havlular kullanılır.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon blue-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="feature-title">Usta ve Sertifikalı Berberler</h3>
+            <p class="feature-desc">
+              En az 8 yıl deneyimli, modern saç tasarım trendlerini yakından takip eden eğitimli usta kadrosu.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon red-bg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+            </div>
+            <h3 class="feature-title">Ücretsiz İkram & Konfor</h3>
+            <p class="feature-desc">
+              Taze demlenmiş Türk kahvesi, çay ve soğuk içecek ikramımız eşliğinde klimalı, ferah bir atmosfer.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mavi & Beyaz Çizgili İnce Geçiş Bandı -->
+    <div class="striped-divider"></div>
+
+    <!-- ==============================================
+         6. EKİBİMİZ / BERBERLERİMİZ BÖLÜMÜ
+         ============================================== -->
+    <section class="section bg-light" id="berberler">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <span class="section-tag">Usta Kadro</span>
+          <h2 class="section-title">Berberlerimizle Tanışın</h2>
+          <div class="title-bar">
+            <span class="blue-line"></span>
+            <span class="red-dot"></span>
+            <span class="blue-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Tarzınızı en iyi yansıtacak ustayı seçin ve doğrudan kendi takviminden randevunuzu ayırtın.
+          </p>
+        </div>
+
+        <div class="barbers-grid">
+          
+          <!-- Berber 1 -->
+          <article class="barber-card" data-barber-id="ahmet" data-barber-name="Ahmet Usta (Baş Berber & Sakal Sanatçısı)">
+            <div class="barber-avatar-wrap">
+              <div class="avatar-circle">
+                <!-- SVG Berber İllüstrasyonu -->
+                <svg viewBox="0 0 120 120" class="barber-svg">
+                  <circle cx="60" cy="60" r="58" fill="#e3f2fd" stroke="#1565c0" stroke-width="4"/>
+                  <!-- Berber Yüzü & Saç -->
+                  <circle cx="60" cy="50" r="24" fill="#ffcc80"/>
+                  <path d="M36 42 Q60 20 84 42 Q60 30 36 42 Z" fill="#2c3e50"/>
+                  <!-- Bıyık & Sakal -->
+                  <path d="M48 58 Q60 66 72 58 Q60 76 48 58 Z" fill="#2c3e50"/>
+                  <!-- Gözler -->
+                  <circle cx="52" cy="48" r="2.5" fill="#1e293b"/>
+                  <circle cx="68" cy="48" r="2.5" fill="#1e293b"/>
+                  <!-- Berber Önlüğü & Papyon -->
+                  <path d="M30 105 C30 80, 90 80, 90 105 Z" fill="#1565c0"/>
+                  <polygon points="60 84 54 88 54 80" fill="#d32f2f"/>
+                  <polygon points="60 84 66 88 66 80" fill="#d32f2f"/>
+                  <circle cx="60" cy="84" r="2" fill="#ffffff"/>
+                </svg>
+              </div>
+              <span class="barber-exp-tag">15 Yıl Deneyim</span>
+            </div>
+
+            <div class="barber-info">
+              <h3 class="barber-name">Ahmet Yılmaz</h3>
+              <p class="barber-role">Baş Berber &bull; Sakal & Ustura Uzmanı</p>
+              
+              <div class="barber-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">5.0 (240+ Yorum)</span>
+              </div>
+
+              <p class="barber-bio">
+                Klasik Osmanlı tıraş ritüelleri, sıcak havlu kompresi ve simetrik sakal tasarımı konusunda şehrin en çok aranan ustası.
+              </p>
+
+              <div class="barber-specialties">
+                <span class="tag">Ustura Tıraşı</span>
+                <span class="tag">Sakal Tasarımı</span>
+                <span class="tag">Klasik Kesim</span>
+              </div>
+
+              <button class="btn btn-outline-blue btn-block select-barber-btn" data-barber-id="ahmet" data-barber-name="Ahmet Yılmaz">
+                Ahmet Usta'dan Randevu Al
+              </button>
+            </div>
+          </article>
+
+          <!-- Berber 2 -->
+          <article class="barber-card featured-barber" data-barber-id="burak" data-barber-name="Burak Demir (Fade & Trend Saç Uzmanı)">
+            <div class="barber-avatar-wrap">
+              <div class="avatar-circle">
+                <svg viewBox="0 0 120 120" class="barber-svg">
+                  <circle cx="60" cy="60" r="58" fill="#ffebee" stroke="#d32f2f" stroke-width="4"/>
+                  <!-- Yüz -->
+                  <circle cx="60" cy="50" r="24" fill="#ffe0b2"/>
+                  <!-- Modern Fade Saç -->
+                  <path d="M38 42 Q60 16 82 42 Q86 36 60 22 Q34 36 38 42 Z" fill="#1e293b"/>
+                  <!-- Modern Kirli Sakal -->
+                  <path d="M46 56 Q60 68 74 56 Q60 74 46 56 Z" fill="#475569"/>
+                  <!-- Gözler & Kaşlar -->
+                  <circle cx="52" cy="48" r="2.5" fill="#0f172a"/>
+                  <circle cx="68" cy="48" r="2.5" fill="#0f172a"/>
+                  <!-- Önlük Kırmızı Çizgili -->
+                  <path d="M30 105 C30 80, 90 80, 90 105 Z" fill="#d32f2f"/>
+                  <line x1="60" y1="84" x2="60" y2="105" stroke="#ffffff" stroke-width="3"/>
+                </svg>
+              </div>
+              <span class="barber-exp-tag">8 Yıl Deneyim</span>
+            </div>
+
+            <div class="barber-info">
+              <h3 class="barber-name">Burak Demir</h3>
+              <p class="barber-role">Kreatif Stilist &bull; Skin Fade & Modern Kesim</p>
+              
+              <div class="barber-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.9 (185+ Yorum)</span>
+              </div>
+
+              <p class="barber-bio">
+                Modern genç kesimler, Skin Fade geçişleri, saç şekillendirme ve renklendirme tekniklerinde uluslararası eğitim sertifikalı usta.
+              </p>
+
+              <div class="barber-specialties">
+                <span class="tag">Skin Fade</span>
+                <span class="tag">Modern Stil</span>
+                <span class="tag">Saç Boyama</span>
+              </div>
+
+              <button class="btn btn-red btn-block select-barber-btn" data-barber-id="burak" data-barber-name="Burak Demir">
+                Burak Usta'dan Randevu Al
+              </button>
+            </div>
+          </article>
+
+          <!-- Berber 3 -->
+          <article class="barber-card" data-barber-id="emre" data-barber-name="Emre Kaya (Klasik & Çocuk Kesim Uzmanı)">
+            <div class="barber-avatar-wrap">
+              <div class="avatar-circle">
+                <svg viewBox="0 0 120 120" class="barber-svg">
+                  <circle cx="60" cy="60" r="58" fill="#e3f2fd" stroke="#1565c0" stroke-width="4"/>
+                  <!-- Yüz -->
+                  <circle cx="60" cy="50" r="24" fill="#ffcc80"/>
+                  <!-- Klasik Ayrık Saç -->
+                  <path d="M38 40 Q55 24 82 38 Q60 26 38 40 Z" fill="#3e2723"/>
+                  <!-- Bıyık -->
+                  <path d="M50 58 Q60 64 70 58 Q60 62 50 58 Z" fill="#3e2723"/>
+                  <!-- Gözler -->
+                  <circle cx="52" cy="48" r="2.5" fill="#1e293b"/>
+                  <circle cx="68" cy="48" r="2.5" fill="#1e293b"/>
+                  <!-- Önlük -->
+                  <path d="M30 105 C30 80, 90 80, 90 105 Z" fill="#0d47a1"/>
+                  <rect x="56" y="80" width="8" height="25" fill="#ffffff"/>
+                </svg>
+              </div>
+              <span class="barber-exp-tag">10 Yıl Deneyim</span>
+            </div>
+
+            <div class="barber-info">
+              <h3 class="barber-name">Emre Kaya</h3>
+              <p class="barber-role">Kıdemli Kuaför &bull; Çocuk & Damat Tıraşı</p>
+              
+              <div class="barber-rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-text">4.9 (160+ Yorum)</span>
+              </div>
+
+              <p class="barber-bio">
+                Özellikle sabır gerektiren çocuk saç kesimlerinde ve düğün/özel gün damat tıraşlarında uzmanlaşmış güler yüzlü ustamız.
+              </p>
+
+              <div class="barber-specialties">
+                <span class="tag">Çocuk Tıraşı</span>
+                <span class="tag">Damat Tıraşı</span>
+                <span class="tag">Cilt Bakımı</span>
+              </div>
+
+              <button class="btn btn-outline-blue btn-block select-barber-btn" data-barber-id="emre" data-barber-name="Emre Kaya">
+                Emre Usta'dan Randevu Al
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mavi & Beyaz Çizgili İnce Geçiş Bandı -->
+    <div class="striped-divider"></div>
+
+    <!-- ==============================================
+         7. İNTERAKTİF RANDEVU ALMA BÖLÜMÜ (ANA ÖZELLİK)
+         ============================================== -->
+    <section class="section booking-section" id="randevu-al">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <span class="section-tag">Hızlı & Kolay</span>
+          <h2 class="section-title">Online Randevu Oluştur</h2>
+          <div class="title-bar">
+            <span class="blue-line"></span>
+            <span class="red-dot"></span>
+            <span class="blue-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Hizmetinizi, ustanızı ve size uygun gün/saati seçin. Randevu özetinizi anında onaylayın.
+          </p>
+        </div>
+
+        <div class="booking-wrapper">
+          
+          <!-- Sol Taraf: İnteraktif Randevu Formu -->
+          <div class="booking-form-card">
+            
+            <form id="appointmentForm" novalidate>
+              
+              <!-- Adım 1: Hizmet Seçimi -->
+              <div class="form-group-block">
+                <div class="block-label">
+                  <span class="step-num">1</span>
+                  <h3>Hizmet Seçimi</h3>
+                </div>
+                <div class="select-wrapper">
+                  <select id="serviceSelect" class="form-control" required>
+                    <option value="" disabled selected>Lütfen almak istediğiniz hizmeti seçiniz...</option>
+                    <option value="1" data-price="300" data-duration="40">Klasik Saç Kesimi & Yıkama - 300 ₺ (40 dk)</option>
+                    <option value="2" data-price="200" data-duration="30">Geleneksel Ustura Sakal Tıraşı - 200 ₺ (30 dk)</option>
+                    <option value="3" data-price="450" data-duration="60">Saç & Sakal Kombo Bakım - 450 ₺ (60 dk)</option>
+                    <option value="4" data-price="250" data-duration="35">Cilt Bakımı & Siyah Nokta Maskesi - 250 ₺ (35 dk)</option>
+                    <option value="5" data-price="220" data-duration="30">Çocuk Saç Kesimi (1-12 Yaş) - 220 ₺ (30 dk)</option>
+                    <option value="6" data-price="850" data-duration="90">VIP Damat & Özel Gün Paketi - 850 ₺ (90 dk)</option>
+                  </select>
+                </div>
+                <span class="field-error" id="serviceError"></span>
+              </div>
+
+              <!-- Adım 2: Berber Seçimi -->
+              <div class="form-group-block">
+                <div class="block-label">
+                  <span class="step-num">2</span>
+                  <h3>Berberinizi Seçin</h3>
+                </div>
+                <div class="select-wrapper">
+                  <select id="barberSelect" class="form-control" required>
+                    <option value="any" selected>Fark Etmez / İlk Müsait Berber</option>
+                    <option value="ahmet">Ahmet Yılmaz (Baş Berber & Sakal Sanatçısı)</option>
+                    <option value="burak">Burak Demir (Skin Fade & Trend Saç Uzmanı)</option>
+                    <option value="emre">Emre Kaya (Klasik & Çocuk Kesim Uzmanı)</option>
+                  </select>
+                </div>
+                <span class="field-error" id="barberError"></span>
+              </div>
+
+              <!-- Adım 3: Tarih Seçimi -->
+              <div class="form-group-block">
+                <div class="block-label">
+                  <span class="step-num">3</span>
+                  <h3>Randevu Tarihi</h3>
+                </div>
+                <div class="input-with-icon">
+                  <input type="date" id="dateInput" class="form-control" required>
+                </div>
+                <p class="form-tip">
+                  <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                  Salonumuz Pazar günleri kapalıdır. Lütfen Pazartesi-Cumartesi arası bir gün seçiniz.
+                </p>
+                <span class="field-error" id="dateError"></span>
+              </div>
+
+              <!-- Adım 4: Saat Dilimi Seçimi (İnteraktif Çipler) -->
+              <div class="form-group-block">
+                <div class="block-label">
+                  <span class="step-num">4</span>
+                  <h3>Uygun Saat Seçimi</h3>
+                </div>
+                
+                <div class="time-slots-container" id="timeSlotsContainer">
+                  <!-- JS dinamik olarak butonları dolduracak veya aktif edecek -->
+                  <button type="button" class="time-slot-btn" data-time="09:00">09:00</button>
+                  <button type="button" class="time-slot-btn" data-time="09:45">09:45</button>
+                  <button type="button" class="time-slot-btn" data-time="10:30">10:30</button>
+                  <button type="button" class="time-slot-btn" data-time="11:15">11:15</button>
+                  <button type="button" class="time-slot-btn" data-time="12:00">12:00</button>
+                  <button type="button" class="time-slot-btn" data-time="13:30">13:30</button>
+                  <button type="button" class="time-slot-btn" data-time="14:15">14:15</button>
+                  <button type="button" class="time-slot-btn" data-time="15:00">15:00</button>
+                  <button type="button" class="time-slot-btn" data-time="16:00">16:00</button>
+                  <button type="button" class="time-slot-btn" data-time="17:00">17:00</button>
+                  <button type="button" class="time-slot-btn" data-time="18:00">18:00</button>
+                  <button type="button" class="time-slot-btn" data-time="19:00">19:00</button>
+                  <button type="button" class="time-slot-btn" data-time="19:45">19:45</button>
+                </div>
+                <!-- Gizli saat inputu -->
+                <input type="hidden" id="selectedTimeInput" name="selectedTime" required>
+                <span class="field-error" id="timeError"></span>
+              </div>
+
+              <!-- Adım 5: Kişisel Bilgiler -->
+              <div class="form-group-block">
+                <div class="block-label">
+                  <span class="step-num">5</span>
+                  <h3>Kişisel Bilgileriniz</h3>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-col">
+                    <label for="fullName">Adınız ve Soyadınız *</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="Örn: Mehmet Can" required>
+                    <span class="field-error" id="nameError"></span>
+                  </div>
+
+                  <div class="form-col">
+                    <label for="phone">Telefon Numaranız *</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="05XX XXX XX XX" required>
+                    <span class="field-error" id="phoneError"></span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-col">
+                    <label for="email">E-Posta Adresiniz (Opsiyonel)</label>
+                    <input type="email" id="email" class="form-control" placeholder="ornek@mail.com">
+                  </div>
+
+                  <div class="form-col">
+                    <label for="note">Varsa Özel Notunuz</label>
+                    <input type="text" id="note" class="form-control" placeholder="Örn: Saçımı fazla kısaltmak istemiyorum">
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Onay ve Gönder -->
+              <div class="form-submit-block">
+                <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitAppointmentBtn">
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  Randevuyu Onayla ve Oluştur
+                </button>
+                <p class="privacy-note">
+                  🔒 Bilgileriniz güvendedir. Randevu onayı tarayıcınızda saklanacaktır.
+                </p>
+              </div>
+
+            </form>
+
+          </div>
+
+          <!-- Sağ Taraf: Canlı Randevu Özeti Kartı -->
+          <aside class="booking-summary-card">
+            <div class="summary-header">
+              <div class="summary-badge">Canlı Önizleme</div>
+              <h3 class="summary-title">Randevu Özetiniz</h3>
+              <p class="summary-subtitle">Seçimlerinize göre otomatik güncellenir.</p>
+            </div>
+
+            <!-- Randevu Bilet Görünümü -->
+            <div class="ticket-preview">
+              <div class="ticket-stripe"></div>
+              
+              <div class="ticket-body">
+                <div class="ticket-row">
+                  <span class="ticket-label">Hizmet:</span>
+                  <span class="ticket-value highlight" id="summaryService">Lütfen Seçiniz</span>
+                </div>
+
+                <div class="ticket-row">
+                  <span class="ticket-label">Berber:</span>
+                  <span class="ticket-value" id="summaryBarber">Fark Etmez</span>
+                </div>
+
+                <div class="ticket-row">
+                  <span class="ticket-label">Tarih:</span>
+                  <span class="ticket-value" id="summaryDate">-</span>
+                </div>
+
+                <div class="ticket-row">
+                  <span class="ticket-label">Saat:</span>
+                  <span class="ticket-value highlight-red" id="summaryTime">-</span>
+                </div>
+
+                <div class="ticket-row">
+                  <span class="ticket-label">Tahmini Süre:</span>
+                  <span class="ticket-value" id="summaryDuration">- dk</span>
+                </div>
+
+                <div class="ticket-divider"></div>
+
+                <div class="ticket-total">
+                  <span>Toplam Ücret:</span>
+                  <span class="total-price" id="summaryPrice">0 ₺</span>
+                </div>
+              </div>
+
+              <div class="ticket-footer">
+                <div class="ticket-barcode">
+                  <span>||||| |||| |||||| ||| ||||| |||||</span>
+                </div>
+                <small>Usta Eller Berber Rezervasyon Sistemi</small>
+              </div>
+            </div>
+
+            <!-- Bilgilendirici Kutu -->
+            <div class="summary-help-box">
+              <h4>Randevu Politikamız</h4>
+              <ul>
+                <li>Randevunuza 5-10 dakika önce gelmenizi rica ederiz.</li>
+                <li>Randevu iptali için "Randevularım" panelini kullanabilirsiniz.</li>
+                <li>Ödemenizi randevu bitiminde nakit veya kredi kartı ile yapabilirsiniz.</li>
+              </ul>
+            </div>
+
+          </aside>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mavi & Beyaz Çizgili İnce Geçiş Bandı -->
+    <div class="striped-divider"></div>
+
+    <!-- ==============================================
+         8. FİYAT LİSTESİ VE ÇALIŞMA SAATLERİ TABLOSU
+         ============================================== -->
+    <section class="section bg-white" id="fiyatlar">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <span class="section-tag">Şeffaf Tarife</span>
+          <h2 class="section-title">Fiyat Listesi ve Çalışma Saatleri</h2>
+          <div class="title-bar">
+            <span class="blue-line"></span>
+            <span class="red-dot"></span>
+            <span class="blue-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Tüm hizmetlerimizde gizli maliyet yok; net, şeffaf ve sabit fiyat garantisi.
+          </p>
+        </div>
+
+        <div class="pricing-table-wrapper">
+          
+          <!-- Fiyat Tablosu -->
+          <div class="table-container">
+            <div class="table-toolbar">
+              <div class="search-input-group table-search-group">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="priceSearchInput"
+                  class="search-input"
+                  placeholder="Fiyat listesinde ara... (örn: boyama, sakal, maske)"
+                  aria-label="Fiyat listesinde ara"
+                >
+              </div>
+              <span class="table-result-count" id="priceResultCount">7 tarife</span>
+            </div>
+            <table class="styled-table">
+              <thead>
+                <tr>
+                  <th>Hizmet Adı</th>
+                  <th>Kapsam</th>
+                  <th>Süre</th>
+                  <th>Fiyat</th>
+                </tr>
+              </thead>
+              <tbody id="pricingTableBody">
+                <tr>
+                  <td><strong>Klasik Saç Kesimi</strong></td>
+                  <td>Yıkama + Fön + Şekillendirme</td>
+                  <td>40 dk</td>
+                  <td><span class="price-pill">300 ₺</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Geleneksel Ustura Sakal</strong></td>
+                  <td>Sıcak Havlu + Ustura + Bakım Yağı</td>
+                  <td>30 dk</td>
+                  <td><span class="price-pill">200 ₺</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Saç & Sakal Kombo Paket</strong></td>
+                  <td>Komple Saç & Sakal + Yıkama + Bakım</td>
+                  <td>60 dk</td>
+                  <td><span class="price-pill pill-red">450 ₺</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Çocuk Saç Kesimi (1-12 Yaş)</strong></td>
+                  <td>Özel Çocuk Koltuğu & Eğlenceli Kesim</td>
+                  <td>30 dk</td>
+                  <td><span class="price-pill">220 ₺</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Cilt Bakımı & Maske</strong></td>
+                  <td>Ozon Buharı + Siyah Nokta Maskesi</td>
+                  <td>35 dk</td>
+                  <td><span class="price-pill">250 ₺</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Saç Boyama / Renklendirme</strong></td>
+                  <td>Dip Boya veya Gri Kamuflaj</td>
+                  <td>45 dk</td>
+                  <td><span class="price-pill">400 ₺</span></td>
+                </tr>
+                <tr>
+                  <td><strong>VIP Damat & Özel Gün</strong></td>
+                  <td>Full Paket: Saç + Sakal + Maske + Masaj</td>
+                  <td>90 dk</td>
+                  <td><span class="price-pill pill-red">850 ₺</span></td>
+                </tr>
+                <tr id="priceEmptyRow" hidden>
+                  <td colspan="4" class="table-empty-cell">Aramanızla eşleşen fiyat kalemi bulunamadı.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Çalışma Saatleri Kartı -->
+          <div class="hours-card">
+            <div class="hours-header">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <h3>Çalışma Saatlerimiz</h3>
+              <p>Haftanın 6 günü hizmetinizdeyiz</p>
+            </div>
+
+            <ul class="hours-list">
+              <li>
+                <span>Pazartesi</span>
+                <strong>09:00 - 20:30</strong>
+              </li>
+              <li>
+                <span>Salı</span>
+                <strong>09:00 - 20:30</strong>
+              </li>
+              <li>
+                <span>Çarşamba</span>
+                <strong>09:00 - 20:30</strong>
+              </li>
+              <li>
+                <span>Perşembe</span>
+                <strong>09:00 - 20:30</strong>
+              </li>
+              <li>
+                <span>Cuma</span>
+                <strong>09:00 - 21:00</strong>
+              </li>
+              <li>
+                <span>Cumartesi</span>
+                <strong>09:00 - 21:00</strong>
+              </li>
+              <li class="closed-day">
+                <span>Pazar</span>
+                <span class="badge-closed">KAPALI (Tatil)</span>
+              </li>
+            </ul>
+
+            <div class="hours-footer">
+              <a href="#randevu-al" class="btn btn-red btn-block">
+                Hemen Randevu Seç &rarr;
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mavi & Beyaz Çizgili İnce Geçiş Bandı -->
+    <div class="striped-divider"></div>
+
+    <!-- ==============================================
+         9. MÜŞTERİ YORUMLARI (TESTIMONIALS & İNTERAKTİF DEĞERLENDİRME)
+         ============================================== -->
+    <section class="section bg-light" id="yorumlar">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <span class="section-tag">Memnuniyet</span>
+          <h2 class="section-title">Müşterilerimiz Ne Diyor?</h2>
+          <div class="title-bar">
+            <span class="blue-line"></span>
+            <span class="red-dot"></span>
+            <span class="blue-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Salondan yüzünde gülümsemeyle ayrılan binlerce müşterimizin gerçek değerlendirmeleri.
+          </p>
+          <div class="reviews-cta-bar">
+            <button type="button" class="btn btn-primary" id="toggleReviewFormBtn" aria-expanded="false">
+              &#9998; Deneyimini Paylaş &amp; Puan Ver
+            </button>
+          </div>
+        </div>
+
+        <!-- İnteraktif Yorum Ekleme Paneli -->
+        <div class="review-form-panel" id="reviewFormPanel" hidden>
+          <form id="customerReviewForm" class="review-form" novalidate>
+            <div class="review-form-header">
+              <h3>Salon Deneyiminizi Puanlayın</h3>
+              <button type="button" class="review-form-close" id="closeReviewFormBtn" aria-label="Formu kapat">&times;</button>
+            </div>
+
+            <div class="form-row">
+              <div class="form-col">
+                <label for="reviewerName">Adınız ve Soyadınız *</label>
+                <input type="text" id="reviewerName" class="form-control" placeholder="Örn: Kerem Aydın" required>
+              </div>
+              <div class="form-col">
+                <label for="reviewerRole">Meslek / Not (Opsiyonel)</label>
+                <input type="text" id="reviewerRole" class="form-control" placeholder="Örn: Müdavim Müşteri">
+              </div>
+              <div class="form-col">
+                <label for="reviewBarberSelect">Hizmet Aldığınız Berber</label>
+                <select id="reviewBarberSelect" class="form-control">
+                  <option value="Ahmet Yılmaz">Ahmet Yılmaz</option>
+                  <option value="Burak Demir">Burak Demir</option>
+                  <option value="Emre Kaya">Emre Kaya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rating-picker-group">
+              <span class="rating-picker-label">Puanınız *:</span>
+              <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Yıldız puanı seçin">
+                <button type="button" class="star-btn active" data-rating="1" aria-label="1 yıldız">&#9733;</button>
+                <button type="button" class="star-btn active" data-rating="2" aria-label="2 yıldız">&#9733;</button>
+                <button type="button" class="star-btn active" data-rating="3" aria-label="3 yıldız">&#9733;</button>
+                <button type="button" class="star-btn active" data-rating="4" aria-label="4 yıldız">&#9733;</button>
+                <button type="button" class="star-btn active" data-rating="5" aria-label="5 yıldız">&#9733;</button>
+              </div>
+              <span class="rating-picker-text" id="ratingPickerText">5/5 - Harika Deneyim</span>
+              <input type="hidden" id="reviewRatingInput" value="5">
+            </div>
+
+            <div class="form-col">
+              <label for="reviewComment">Yorumunuz *</label>
+              <textarea id="reviewComment" class="form-control review-textarea" rows="3" placeholder="Tıraş, hijyen ve hizmet hakkındaki görüşlerinizi yazınız..." required></textarea>
+            </div>
+
+            <div class="review-form-actions">
+              <button type="submit" class="btn btn-red">Yorumu Yayınla</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid">
+          
+          <div class="review-card" data-review-id="static-1">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              "Online randevu sistemi gerçekten harika çalışıyor. Saat 14:00'e randevu almıştım, 13:58'de koltuğa oturdum. Ahmet Usta'nın sakal tıraşı ve sıcak havlu masajı muazzamdı."
+            </p>
+            <div class="review-card-footer">
+              <div class="review-author">
+                <div class="author-avatar">SK</div>
+                <div class="author-info">
+                  <h4>Serdar Korkmaz</h4>
+                  <span>Mimar &bull; Müdavim Müşteri</span>
+                </div>
+              </div>
+              <button type="button" class="helpful-btn" data-review-id="static-1" data-base-count="14">
+                👍 Faydalı (<span class="helpful-count">14</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="review-card featured-review" data-review-id="static-2">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              "Burak Usta'ya fade saç kesimi için geldim. Tam istediğim modeli anında yakaladı. Salon inanılmaz temiz, aletler tek kullanımlık poşetlerden açılıyor. Kesinlikle tavsiye ederim."
+            </p>
+            <div class="review-card-footer">
+              <div class="review-author">
+                <div class="author-avatar red-avatar">EY</div>
+                <div class="author-info">
+                  <h4>Emir Yurt</h4>
+                  <span>Yazılım Geliştirici</span>
+                </div>
+              </div>
+              <button type="button" class="helpful-btn" data-review-id="static-2" data-base-count="19">
+                👍 Faydalı (<span class="helpful-count">19</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="review-card" data-review-id="static-3">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">
+              "5 yaşındaki oğlum berberden hep korkardı, Emre Usta o kadar sakin ve eğlenceli yaklaştı ki oğlum hiç kıpırdamadan saçını kestirdi. İkram edilen kahve için de ayrıca teşekkürler."
+            </p>
+            <div class="review-card-footer">
+              <div class="review-author">
+                <div class="author-avatar">BA</div>
+                <div class="author-info">
+                  <h4>Barış Aktaş</h4>
+                  <span>Öğretmen</span>
+                </div>
+              </div>
+              <button type="button" class="helpful-btn" data-review-id="static-3" data-base-count="11">
+                👍 Faydalı (<span class="helpful-count">11</span>)
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Mavi & Beyaz Çizgili İnce Geçiş Bandı -->
+    <div class="striped-divider"></div>
+
+    <!-- ==============================================
+         10. SSS & İLETİŞİM / LOKASYON BÖLÜMÜ
+         ============================================== -->
+    <section class="section bg-white" id="iletisim">
+      <div class="container">
+        
+        <div class="section-header text-center">
+          <span class="section-tag">Bize Ulaşın</span>
+          <h2 class="section-title">İletişim ve Konum Bilgileri</h2>
+          <div class="title-bar">
+            <span class="blue-line"></span>
+            <span class="red-dot"></span>
+            <span class="blue-line"></span>
+          </div>
+          <p class="section-subtitle">
+            Merkezi konumumuzla kolay ulaşım. Sorularınız için bize telefonla veya WhatsApp'tan yazabilirsiniz.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Sol Taraf: İletişim Kartları & SSS -->
+          <div class="contact-left">
+            
+            <div class="contact-cards">
+              <div class="c-card">
+                <div class="c-icon blue-theme">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Adresimiz</h4>
+                  <p>Atatürk Caddesi, No: 42/A<br>Kadıköy / İstanbul (Boğa Heykeli 2 dk)</p>
+                </div>
+              </div>
+
+              <div class="c-card">
+                <div class="c-icon red-theme">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4>Telefon & WhatsApp</h4>
+                  <p>Telefon: <a href="tel:+902165550123">(0216) 555 01 23</a><br>WhatsApp: <a href="https://wa.me/905555550123" target="_blank">+90 555 555 01 23</a></p>
+                </div>
+              </div>
+
+              <div class="c-card">
+                <div class="c-icon blue-theme">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h4>E-Posta</h4>
+                  <p>randevu@ustaelberber.com<br>info@ustaelberber.com</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sıkça Sorulan Sorular (Accordion) -->
+            <div class="faq-accordion">
+              <h3 class="faq-title">Sıkça Sorulan Sorular</h3>
+              
+              <div class="faq-item">
+                <button class="faq-question">
+                  <span>Randevumu nasıl iptal edebilir veya değiştirebilirim?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Sayfanın en üstünde veya sağ altta yer alan "Randevularım" butonuna tıklayarak oluşturduğunuz aktif randevunuzu tek tıkla iptal edebilir ve yeni bir tarih seçebilirsiniz.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question">
+                  <span>Kredi kartı veya temassız ödeme geçerli mi?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>Evet, tüm banka ve kredi kartları ile temassız ödeme imkanımız mevcuttur. Dileyen müşterilerimiz nakit olarak da ödeme yapabilir.</p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question">
+                  <span>Randevuma geç kalırsam ne olur?</span>
+                  <span class="faq-arrow">+</span>
+                </button>
+                <div class="faq-answer">
+                  <p>10 dakikaya kadar olan gecikmeleri telafi edebiliyoruz. Daha uzun gecikmelerde diğer müşterilerimizin sırasını aksatmamak adına bizi önceden aramanızı rica ederiz.</p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Sağ Taraf: İnteraktif Harita & Ulaşım Kartı -->
+          <div class="contact-right">
+            <div class="map-container-card">
+              <div class="map-header">
+                <div class="map-badge">
+                  <span class="live-dot"></span>
+                  Kadıköy Merkez Şube
+                </div>
+                <a href="https://maps.google.com" target="_blank" class="map-open-link">
+                  Google Haritalarda Aç &rarr;
+                </a>
+              </div>
+
+              <!-- Stilize Harita Önizlemesi (Localhost & GitHub Pages Uyumlu Mockup) -->
+              <div class="mock-map">
+                <div class="map-streets">
+                  <div class="street-h line-1"></div>
+                  <div class="street-h line-2"></div>
+                  <div class="street-v line-3"></div>
+                  <div class="street-v line-4"></div>
+                </div>
+                
+                <div class="map-pin">
+                  <div class="pin-pulse"></div>
+                  <div class="pin-icon">
+                    <span>✂</span>
+                  </div>
+                  <div class="pin-popup">
+                    <strong>Usta Eller Berber</strong>
+                    <small>Kadıköy / Moda Çıkışı</small>
+                  </div>
+                </div>
+
+                <div class="map-landmark metro">Kadıköy Metrosu (3 dk yürüme)</div>
+                <div class="map-landmark ferry">Vapur İskelesi (5 dk yürüme)</div>
+              </div>
+
+              <div class="map-footer-info">
+                <p><strong>Ulaşım Kolaylığı:</strong> Kadıköy metrosu ve vapur iskelelerine sadece 4 dakika yürüme mesafesindeyiz. Salonumuzun önünde müşterilerimiz için 3 araçlık kısa süreli otopark alanı mevcuttur.</p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ==============================================
+       11. ALT BİLGİ (FOOTER)
+       ============================================== -->
+  <footer class="main-footer">
+    <!-- Berber Direği Çizgisi -->
+    <div class="barber-pole-stripe" aria-hidden="true"></div>
+
+    <div class="container footer-container">
+      
+      <div class="footer-col brand-col">
+        <div class="brand-logo footer-logo">
+          <div class="logo-symbol">
+            <span class="pole-cylinder"></span>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title text-white">USTA ELLER</span>
+            <span class="logo-sub text-blue-light">BERBER SALONU • 1998</span>
+          </div>
+        </div>
+        <p class="footer-text">
+          Geleneksel berberlik kültürünü modern konsept ve online randevu kolaylığıyla birleştiren İstanbul'un öncü erkek bakım merkezi.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-btn" aria-label="Instagram">IG</a>
+          <a href="#" class="social-btn" aria-label="Facebook">FB</a>
+          <a href="#" class="social-btn" aria-label="YouTube">YT</a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Hızlı Bağlantılar</h4>
+        <ul class="footer-links">
+          <li><a href="#hero">Ana Sayfa</a></li>
+          <li><a href="#hizmetler">Hizmetlerimiz</a></li>
+          <li><a href="#neden-biz">Neden Biz?</a></li>
+          <li><a href="#berberler">Berberlerimiz</a></li>
+          <li><a href="#fiyatlar">Fiyat Listesi</a></li>
+          <li><a href="#randevu-al">Online Randevu Al</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Hizmetlerimiz</h4>
+        <ul class="footer-links">
+          <li><a href="#hizmetler">Klasik Saç Kesimi</a></li>
+          <li><a href="#hizmetler">Ustura Sakal Tıraşı</a></li>
+          <li><a href="#hizmetler">Saç & Sakal Kombo</a></li>
+          <li><a href="#hizmetler">Cilt Bakımı & Maske</a></li>
+          <li><a href="#hizmetler">Çocuk Tıraşı</a></li>
+          <li><a href="#hizmetler">VIP Damat Paketi</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">İletişim & Konum</h4>
+        <p class="footer-contact-item">
+          📍 Atatürk Cad. No: 42/A Kadıköy / İstanbul
+        </p>
+        <p class="footer-contact-item">
+          📞 (0216) 555 01 23
+        </p>
+        <p class="footer-contact-item">
+          💬 WhatsApp: 0555 555 01 23
+        </p>
+        <p class="footer-contact-item">
+          ⏰ Pzt - Cts: 09:00 - 20:30
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Telif ve GitHub Ödev Bilgisi -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-content">
+        <p>&copy; 2026 Usta Eller Berber Salonu. Web Tasarımı Dersi Projesi. Tüm hakları saklıdır.</p>
+        <p class="theme-info">
+          Tema: <span class="badge-white">Beyaz</span> • <span class="badge-blue">Mavi</span> • <span class="badge-red">Kırmızı</span> Berber Konsepti
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==============================================
+       12. MODALLAR (RANDEVU BİLETİ & RANDEVULARIM)
+       ============================================== -->
+
+  <!-- Randevu Onay Bileti Modalı -->
+  <div class="modal-backdrop" id="ticketModal" aria-hidden="true">
+    <div class="modal-dialog ticket-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">🎉 Randevunuz Başarıyla Alındı!</h3>
+        <button class="modal-close" id="closeTicketModalBtn" aria-label="Kapat">&times;</button>
+      </div>
+      
+      <div class="modal-body" id="ticketPrintArea">
+        <div class="success-banner">
+          <div class="success-icon">✓</div>
+          <h4>Randevunuz Onaylandı</h4>
+          <p>Randevu bilgileriniz sistemimize kaydedilmiştir. Randevu saatinizden 5 dakika önce salonda olmanız rica olunur.</p>
+        </div>
+
+        <div class="printable-ticket">
+          <div class="ticket-header-top">
+            <span class="ticket-brand">USTA ELLER BERBER</span>
+            <span class="ticket-code-tag">KOD: <strong id="ticketCode">USTA-0000</strong></span>
+          </div>
+          
+          <div class="ticket-info-grid">
+            <div class="t-cell">
+              <span class="label">Müşteri Adı:</span>
+              <span class="value" id="ticketCustomerName">-</span>
+            </div>
+            <div class="t-cell">
+              <span class="label">Telefon:</span>
+              <span class="value" id="ticketPhone">-</span>
+            </div>
+            <div class="t-cell">
+              <span class="label">Seçilen Hizmet:</span>
+              <span class="value highlight-blue" id="ticketService">-</span>
+            </div>
+            <div class="t-cell">
+              <span class="label">Berber:</span>
+              <span class="value" id="ticketBarber">-</span>
+            </div>
+            <div class="t-cell">
+              <span class="label">Tarih:</span>
+              <span class="value" id="ticketDate">-</span>
+            </div>
+            <div class="t-cell">
+              <span class="label">Saat:</span>
+              <span class="value highlight-red" id="ticketTime">-</span>
+            </div>
+            <div class="t-cell">
+              <span class="label">Tahmini Süre:</span>
+              <span class="value" id="ticketDuration">-</span>
+            </div>
+            <div class="t-cell">
+              <span class="label">Toplam Tutar:</span>
+              <span class="value highlight-price" id="ticketPrice">-</span>
+            </div>
+          </div>
+
+          <div class="ticket-note-box" id="ticketNoteBox" style="display: none;">
+            <strong>Müşteri Notu:</strong> <span id="ticketNote">-</span>
+          </div>
+
+          <div class="ticket-footer-strip">
+            <div class="barcode-lines">||| | ||||| || |||||| | ||||| |||| |</div>
+            <p>Atatürk Cad. No: 42/A Kadıköy / İstanbul &bull; Tel: (0216) 555 01 23</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-blue" id="printTicketBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Bileti Yazdır / Kaydet
+        </button>
+        <button class="btn btn-primary" id="finishTicketBtn">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kayıtlı Randevularım Modalı -->
+  <div class="modal-backdrop" id="myAppointmentsModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">📋 Kayıtlı Randevularım</h3>
+        <button class="modal-close" id="closeMyAppointmentsModalBtn" aria-label="Kapat">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-sub">Bu cihazda tarayıcınıza kaydedilmiş aktif ve geçmiş randevularınız:</p>
+        
+        <div id="appointmentsListContainer" class="appointments-list">
+          <!-- JS ile doldurulacak -->
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-blue" id="closeMyAppointmentsFooterBtn">Kapat</button>
+        <a href="#randevu-al" class="btn btn-red" id="addNewFromModalBtn">Yeni Randevu Al</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast Kutusu -->
+  <div id="toastNotification" class="toast-box" aria-live="polite"></div>
+
+  <!-- Yukarı Çık Butonu -->
+  <button id="backToTopBtn" class="back-to-top" aria-label="Yukarı Çık">
+    ▲
+  </button>
+
+  <!-- JavaScript Ana Dosyası -->
+  <script src="js/app.js"></script>
+</body>
+</html>
